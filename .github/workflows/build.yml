@@ -28,7 +28,9 @@ jobs:
       uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
       with:
         java-version: ${{ matrix.java }}
-        distribution: 'temurin'
+        # Java 8 is not preinstalled on the runner, and api.adoptium.net is offline
+        # (https://github.com/adoptium/infrastructure/issues/4634)
+        distribution: ${{ matrix.java == '8' && 'zulu' || 'temurin' }}
         architecture: x64
       
     - name: Run the Maven verify phase
